@@ -1,5 +1,6 @@
 from models import Expense
 from storage import save_expenses,load_expenses
+import math
 
 
 def show_menu():
@@ -8,10 +9,43 @@ def show_menu():
     print("2. List expenses")
     print("3. Quit")
 
+
+
+def get_title():
+    while True:
+        title = input("Title: ").strip()
+        if title:
+            return title
+        print("Error: title cannot be empty.")
+
+
+def get_amount():
+    while True:
+        raw = input("Amount: ").strip()
+        try:
+            amount = float(raw)
+        except ValueError:
+            print("Error: amount must be a number.")
+            continue
+
+        if not math.isfinite(amount) or amount <= 0:
+            print("Error: amount must be greater than 0.")
+            continue
+
+        return amount
+
+
+def get_category():
+    while True:
+        category = input("Category: ").strip()
+        if category:
+            return category
+        print("Error: category cannot be empty.")
+
 def add_expense(expenses):
-    title = input("Title: ")
-    amount = float(input("Amount: "))
-    category = input("Category: ")
+    title = get_title()
+    amount = get_amount()
+    category = get_category()
 
     new_id = max((e.id for e in expenses), default=0) + 1
 
