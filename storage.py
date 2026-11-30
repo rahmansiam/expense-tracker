@@ -32,4 +32,4 @@ if __name__ == "__main__":
 
     loaded = load_expenses()
     for e in loaded:
-        print(e)
+        print(e)    
